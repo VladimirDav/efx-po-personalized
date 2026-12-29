@@ -1,0 +1,48 @@
+\section{When a low good does not fit}\label{sec:transfer}
+
+Apply Lemma~\ref{lem:advance} at size $S<m$. Write $p,z$ for the prices and level \emph{after} the advance. The chosen agent $b$ satisfies
+\[
+ p_b=R_b,\qquad q_bp_b+e_b=z.
+\]
+We would like to give $b$ another slot. This raises her total to $z+1$ and leaves exactly $z$ after deleting a low good. Thus, if $p_b=r_b$ or $e_b+1<p_b$, we can increase $e_b$ by one. The configuration remains ready because the graph has not changed and $p_b=R_b$.
+
+Otherwise we say that $b$ is \emph{blocked}. Set $R=R_b$, $d=q_b$, and $\sigma=e_b$. The failed slot test and \eqref{eq:limit} imply
+\begin{equation}\label{eq:block}
+ R<r_b,\qquad \sigma<R\le\sigma+1,\qquad
+ \sigma=\ceil{R}-1,\qquad z=dR+\sigma.
+\end{equation}
+This time we give $b$ one more high good and cancel all her slots. Her new total is $(d+1)R>z$, and removing one good leaves $dR\le z$. We show how to supply this high good without violating anyone else's conditions.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+If $b$ is blocked, one can obtain a configuration of size $S$ or $S+1$ at the same prices and level in which $q_b$ increases by one. Either a reserve good becomes assigned and all other high counts stay fixed, or exactly one other agent $c$ has her high count reduced by one and $r_c<r_b$.
+\end{lemma}
+\begin{proof}
+Choose $c\in\anc(b)$ with $\alpha_c=R$, and a simple directed path
+\[
+ c=i_0\longrightarrow i_1\longrightarrow\cdots\longrightarrow i_\ell=b.
+\]
+All prices along the path equal $R$, since $R=\alpha_c\ge p_c\ge p_b=R$. For each arc, pass its witness good to the next agent. We use the original witnesses simultaneously; they are distinct because their owners are distinct. Each recipient is a maximizer for the good she receives, and every internal agent exchanges one high good for another. If $c=b$, the path is empty and no goods move along it.
+
+\emph{Case 1: $R=1$.}
+Since $r_c>1$, the equality $\alpha_c=1$ means that some reserve good is high for $c$. Give it to $c$. Its price is $1$, so $c$ is a maximizer. If the path is nonempty, this replaces the good that $c$ passed on; if it is empty, the reserve good goes directly to $b$. Only $q_b$ increases. Since $\sigma=0$, the size increases by one.
+
+\emph{Case 2: $R>1$.}
+Now $r_c=\alpha_c=R<r_b$, so $c\ne b$. Agent $c$ owned at least one high good, the first witness on the path. Write $h=q_c$ for her old count. After passing on that good she has $h-1$ high goods. Replace her slot count by
+\begin{equation}\label{eq:donate}
+ e'_c=\ceil{z-(h-1)R}.
+\end{equation}
+This is nonnegative by the old bound \eqref{eq:high}. Her new total lies in $[z,z+1)$, which ensures both \eqref{eq:full} and \eqref{eq:low}. Her high count decreased, so \eqref{eq:high} still holds. Since $p_c=r_c$, she has no restriction on the number of slots. No reserve good has moved.
+
+It remains to show that the slots added at $c$ and cancelled at $b$ change the size by at most one. From $(h-1)R\le z=dR+\sigma<(d+1)R$ we obtain $h\le d+1$.
+\begin{itemize}
+\item If $h=d+1$, then $hR>z$. A positive $e_c$ would contradict \eqref{eq:low}, so $e_c=0$. Equation~\eqref{eq:donate} gives $e'_c=\sigma$, exactly the number cancelled at $b$.
+\item If $h\le d$, put $x=z-hR\ge\sigma\ge1$. Then $e_c>0$ by \eqref{eq:full}, and \eqref{eq:full} and \eqref{eq:low} give $e_c-1\le x\le e_c$. Consequently
+\[
+ e'_c-e_c=\ceil{x+R}-e_c\in\{\ceil{R}-1,\ceil{R}\}=\{\sigma,\sigma+1\}.
+\]
+\end{itemize}
+In either case $S'\in\{S,S+1\}$, so $S'\le m$. The new configuration need not be ready, since changing owners can change the graph.
+\end{proof}
+
+\paragraph{Example.}
+Take two agents with ratios $2$ and $3$, two goods high for both agents, and three goods low for both. Give each agent one high good and one slot. At $p_1=p_2=2$ and $z=3$ this configuration is ready and has size four. Both agents attain the minimum in \eqref{eq:t}. If we choose agent~2, a second slot would violate \eqref{eq:limit}. The arc $1\to2$ lets us transfer agent~1's high good to agent~2. Agent~1 now gets $\ceil{3-0\cdot2}=3$ slots, and agent~2 gives up her one slot. The size is five. Filling the slots gives all three low goods to agent~1 and both high goods to agent~2.

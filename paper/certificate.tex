@@ -1,0 +1,67 @@
+\section{A certificate for EFX and Pareto optimality}\label{sec:cert}
+
+Let $N=\{1,\ldots,n\}$ be a nonempty set of agents and $G$ a set of $m$ indivisible goods. Each agent $i$ has an additive valuation $v_i$, so $v_i(B)=\sum_{g\in B}v_i(g)$ for $B\subseteq G$. An allocation $X=(X_1,\ldots,X_n)$ is a partition of $G$ into possibly empty bundles.
+
+\begin{definition}
+An allocation $X$ is \emph{envy-free up to any good} (EFX) if, for all distinct $i,j\in N$ and every $g\in X_j$, we have $v_i(X_i)\ge v_i(X_j\setminus\{g\})$. It is \emph{Pareto optimal} (PO) if there is no allocation $Y$ with $v_i(Y_i)\ge v_i(X_i)$ for all $i$ and strict inequality for at least one $i$.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Suppose $v_i(g)>0$ for every agent $i$ and good $g$, and $|\{v_i(g):g\in G\}|\le 2$ for every $i$. Then an EFX and PO allocation exists. Given the valuation matrix explicitly, we can find such an allocation in polynomial time for rational valuations.
+\end{theorem}
+
+Scaling an agent's values by a positive constant changes neither property. We may thus assume that each $v_i(g)$ equals $1$ or $r_i>1$. For a constant row, take all goods to be low and set $r_i=2$. The empty instance needs no normalization. Let $H(g)=\{i:v_i(g)=r_i\}$. We say that $g$ is \emph{high} for $i$ if $i\in H(g)$, and \emph{low} otherwise.
+
+For $1\le p_i\le r_i$ define additive auxiliary valuations $w_i$ and a common price for each good by
+\[
+ w_i(g)=
+ \begin{cases}
+ p_i &\text{if }i\in H(g),\\
+ 1 &\text{otherwise},
+ \end{cases}
+ \qquad \pi(g)=\max_{i\in N} w_i(g).
+\]
+We call $p_i$ agent $i$'s price, as distinct from the price $\pi(g)$ of a good. The classification into high and low goods always refers to $v_i$, even when $p_i=1$. Write $\pi(B)=\sum_{g\in B}\pi(g)$.
+ 
+For a given allocation, let $q_i$ and $e_i$ count the high and low goods in $X_i$ from $i$'s point of view. We will use the following restriction:
+\begin{equation}\label{eq:limit}
+ p_i<r_i\quad\Longrightarrow\quad e_i<p_i.
+\end{equation}
+
+\begin{lemma}\label{lem:compare}
+Suppose \eqref{eq:limit} holds. For any bundle $B$, if $v_i(B)\ge v_i(X_i)$, then $w_i(B)\ge w_i(X_i)$. A strict inequality in the premise implies a strict inequality in the conclusion.
+\end{lemma}
+\begin{proof}
+If $B$ contains $u\le q_i$ high goods for $i$, then
+\[
+ w_i(B)-w_i(X_i)=v_i(B)-v_i(X_i)+(q_i-u)(r_i-p_i).
+\]
+If $u>q_i$ and $p_i<r_i$, then $w_i(B)-w_i(X_i)\ge p_i-e_i>0$. Here we use indivisibility: $B$ has at least one more high good than $X_i$. Finally, if $p_i=r_i$, the two valuations coincide.
+\end{proof}
+
+\begin{definition}\label{def:cert}
+A \emph{certificate} for $X$ consists of $p_i\in[1,r_i]$ and a level $z\ge0$. Every good must go to an agent attaining its price, and each agent must satisfy \eqref{eq:limit} and
+\begin{align}
+ q_i p_i+e_i &\ge z, \label{eq:full}\\
+ (q_i-1)p_i &\le z, \label{eq:high}\\
+ q_i p_i+e_i-1 &\le z \qquad\text{if }e_i>0. \label{eq:low}
+\end{align}
+\end{definition}
+
+The last two inequalities bound the price of a bundle after its cheapest good is removed. If there are only high goods, we use \eqref{eq:high}; otherwise we use \eqref{eq:low}. We impose \eqref{eq:high} also for mixed bundles, where it already follows from \eqref{eq:low}.
+
+\begin{proposition}\label{prop:cert}
+Every allocation admitting a certificate is EFX and PO.
+\end{proposition}
+\begin{proof}
+For $g\in X_j$, we have
+\[
+ w_i(X_j\setminus\{g\})\le\pi(X_j\setminus\{g\})\le z\le w_i(X_i).
+\]
+By the strict part of Lemma~\ref{lem:compare}, $i$ cannot strictly prefer $X_j\setminus\{g\}$ to $X_i$ under $v_i$. This proves EFX.
+
+By both parts of the lemma, a Pareto improvement for $v$ would strictly increase the sum of auxiliary utilities. But $\sum_i w_i(X_i)=\pi(G)$, and no allocation can give a larger sum.
+\end{proof}
+
+\paragraph{Why indivisibility matters.}
+Consider two rows $(2,2,1)$ and $(3,3,1)$. Give the first good to agent~1 and the other two to agent~2. Taking $p_1=p_2=z=2$ certifies the allocation. If goods could be divided, agent~1 could give half of the first good to agent~2 in exchange for the third. Her utility would remain $2$, while agent~2's would rise from $4$ to $4.5$. The certificate thus guarantees PO among integral allocations, not fractional PO.

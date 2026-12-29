@@ -1,0 +1,54 @@
+\section{The algorithm and its running time}\label{sec:algorithm}
+
+Each phase keeps the owners of the assigned goods fixed until the last step. We prepare the configuration once, then add slots until the allocation can be completed or a transfer changes the partial allocation.
+
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\hrule
+\smallskip
+\textbf{Algorithm 1.} An EFX and PO allocation for personalized bivalued goods
+\smallskip
+\hrule
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+\item Set $A=\varnothing$, $z=0$, and $q_i=e_i=0$, $p_i=1$ for every $i$.
+\item While $S<m$:
+ \begin{enumerate}[label=(\alph*),leftmargin=1.7em]
+ \item Build the graph, compute $R_i,D_i$, and prepare the configuration as in Lemma~\ref{lem:prepare}.
+ \item While $S<m$:
+ \begin{enumerate}[label=\roman*.,leftmargin=1.6em]
+ \item Choose $t,b$ by \eqref{eq:t}. Set $z=t$ and $p_i=P_i(t)$ for all $i$.
+ \item If $p_b=r_b$ or $e_b+1<p_b$, increase $e_b$ by one.
+ \item Otherwise, perform the transfer of Lemma~\ref{lem:transfer} and leave the inner loop.
+ \end{enumerate}
+ \end{enumerate}
+\item Match the reserve goods arbitrarily to the slots and return the resulting allocation.
+\end{enumerate}
+\smallskip
+\hrule
+\end{minipage}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The initial configuration is feasible. Lemmas~\ref{lem:prepare} and~\ref{lem:advance} justify the start of each phase and each choice of $b$. Section~\ref{sec:transfer} shows that adding a slot preserves readiness whenever the test in step~2(b)ii succeeds. Otherwise Lemma~\ref{lem:transfer} gives a feasible configuration for the next phase. Thus, if the algorithm terminates, Lemma~\ref{lem:completion} and Proposition~\ref{prop:cert} give EFX and PO.
+
+\emph{Termination.}
+Assign the distinct ratios $r_i$ ranks $1,\ldots,k$ in increasing order, giving equal ratios the same rank. Write $\lambda_i$ for the rank of $r_i$. Consider
+\[
+ \Phi=\sum_i\lambda_i q_i.
+\]
+Preparation can discard slots, so the size alone would not prove termination. However, neither preparation nor adding slots changes $\Phi$. A transfer from the reserve raises $\Phi$ by $\lambda_b$. A transfer from another agent raises it by $\lambda_b-\lambda_c\ge1$. Since $\Phi\le nm$, there are at most $nm$ transfers. Within a phase, every iteration except a transfer increases the size by one. Thus there are at most $nm+1$ phases, each containing at most $m$ slot additions and one transfer.
+
+\emph{Running time.}
+Assume $m>0$; for $m=0$ we return empty bundles. In each phase a scan of the $nm$ entries suffices to build the graph, remember a witness for each arc, and determine the bounds $\alpha_i$. Searching from every vertex takes $O(n^3)$ time and gives the ancestor sets, hence $R_i$ and $D_i$. Preparing the configuration and each subsequent advance take $O(n)$ operations. If a transfer is necessary, one more graph search recovers a simple path in $O(n^2)$ time. Processing the path and filling the final slots require at most $O(n+m)$ further work per phase. Thus the total number of arithmetic operations, comparisons, and integer roundings is $O((nm+1)(n^3+nm))$.
+
+For rational inputs, let $L$ be the maximum bit length of an input numerator or denominator. Each $R_i$ is $1$ or an original ratio $r_j$. Every new level in \eqref{eq:t} is an integer multiple of one such number plus an integer, both coefficients at most $m$. The price formula divides a level by an integer at most $m$ or uses $R_i$ itself. Neither formula compounds denominators over successive iterations. The expressions for slot counts involve only a constant number of operations on these quantities. Hence the numbers used in a single step have $O(L+\log(n+m))$ bits, giving polynomial running time in the binary input size.
+\end{proof}
+
+\clearpage
+\section{Formal verification}\label{sec:lean}
+
+The Lean~4 theorem \href{https://github.com/VladimirDav/efx-po-personalized/blob/929e1a7d999977645e2e6f4e2c48ecc549802ad4/PBLean.lean#L865-L868}{\texttt{PB.personal\_bivalued\_goods}} proves the existence assertion of Theorem~\ref{thm:main}. Its input is a real matrix on two finite types, with a nonempty agent type. For each row the hypothesis supplies two numbers $0<a<b$ such that every entry is either $a$ or $b$. It does not require both to occur. The conclusion gives a function from goods to agents satisfying \href{https://github.com/VladimirDav/efx-po-personalized/blob/929e1a7d999977645e2e6f4e2c48ecc549802ad4/PBLean.lean#L785-L793}{EFX and PO} for the original matrix.
+
+The formal proof uses the same price and transfer lemmas but a different termination argument. Among partial allocations admitting a configuration of size at most $m$, choose one maximizing $\sum_i r_iq_i$. There are finitely many partial allocations and the empty one is feasible. Prepare a configuration for this maximizer. As long as its size is less than $m$, a blocked agent would yield a transfer, increasing the score by $r_b$ or $r_b-r_c>0$. This contradicts maximality. We can therefore add slots until the size reaches $m$. The polynomial bound for Algorithm~1 is proved in Section~\ref{sec:algorithm} and is not part of the formal statement.
+
+The \href{https://github.com/VladimirDav/efx-po-personalized/tree/929e1a7d999977645e2e6f4e2c48ecc549802ad4}{source and verification instructions} specify Lean and mathlib version 4.19.0. The main theorem depends only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.

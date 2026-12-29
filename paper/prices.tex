@@ -1,0 +1,88 @@
+\section{Balancing a partial allocation}\label{sec:prices}
+
+We build the certificate before assigning the low goods. At any time, only a subset $A\subseteq G$ has owners. Each $g\in A$ belongs to an agent in $H(g)$, and $q_i$ counts the goods assigned to $i$. The remaining goods form the \emph{reserve}. The integer $e_i\ge0$ records a claim to $e_i$ low goods, without specifying which ones. We call such a claim to one good a \emph{slot}.
+
+A \emph{configuration} consists of this partial allocation, the slot counts, prices $1\le p_i\le r_i$, and a level $z\ge0$. We require \eqref{eq:limit}--\eqref{eq:low}, and impose two rules on prices:
+\begin{enumerate}
+\item If $i$ owns $g\in A$, then $p_i\ge p_j$ for every $j\in H(g)$.
+\item If $g$ is in the reserve, then $p_j=1$ for every $j\in H(g)$.
+\end{enumerate}
+Thus every assigned good is held by a maximizer of its auxiliary value, and every good in the reserve has price $1$. The \emph{size} of a configuration is $S=|A|+\sum_i e_i$. We require $S\le m$.
+
+We start with all goods in the reserve, $p_i=1$, $e_i=0$ for every $i$, and $z=0$. These choices satisfy all the conditions. Our goal is to reach size $m$.
+
+\begin{lemma}\label{lem:completion}
+At size $m$, any bijection between the reserve and the slots completes the allocation to one admitting a certificate.
+\end{lemma}
+\begin{proof}
+There are exactly $m-|A|$ slots. If $e_i>0$, then $p_i>1$: otherwise $p_i=1<r_i$ and \eqref{eq:limit} gives $e_i=0$. Thus no reserve good is high for $i$. Whichever goods fill her slots are low for her and have price $1$. All counts in Definition~\ref{def:cert} now agree with those of the configuration.
+\end{proof}
+
+\subsection{Which prices can rise together?}
+
+Fix the partial allocation. Draw an arc $i\to j$ if $i$ owns a good that is high for $j$. Keep one such good as a witness for each arc. The first price rule says exactly that prices cannot increase along directed paths. Write $\anc(i)$ for the agents from which $i$ is reachable, including $i$ itself.
+
+There are two reasons why agent $j$'s price cannot be arbitrarily large. First, it is at most
+\[
+ \alpha_j=
+ \begin{cases}
+ 1 &\text{if some reserve good is high for }j,\\
+ r_j &\text{otherwise}.
+ \end{cases}
+\]
+Second, at level $t$, inequality~\eqref{eq:high} requires $d_j p_j\le t$, where $d_j=\max\{q_j-1,0\}$. Every bound on $p_j$ also bounds the prices of agents reachable from $j$. We therefore put
+\[
+ R_i=\min_{j\in\anc(i)}\alpha_j,\qquad
+ D_i=\max_{j\in\anc(i)}d_j,\qquad
+ P_i(t)=
+ \begin{cases}
+ R_i & \text{if }D_i=0,\\
+ \min\{R_i,t/D_i\} &\text{otherwise}.
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:prices}
+For $t\ge z$, the prices $P_i(t)$ lie in $[p_i,r_i]$, satisfy both price rules, and satisfy \eqref{eq:high} at level $t$. Moreover, for every $i$,
+\begin{equation}\label{eq:dichotomy}
+ P_i(t)=R_i\qquad\text{or}\qquad q_iP_i(t)\ge t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $j\in\anc(i)$, we have $p_i\le p_j\le\alpha_j$ and $d_jp_i\le d_jp_j\le z$. Hence $p_i\le P_i(t)\le\alpha_i\le r_i$ and $d_i P_i(t)\le t$. The bound by $\alpha_i$ enforces the reserve rule. On an arc $i\to j$, we have $\anc(i)\subseteq\anc(j)$, so $R_i\ge R_j$ and $D_i\le D_j$. Thus $P_i(t)\ge P_j(t)$.
+
+Suppose $P_i(t)<R_i$. Then $D_i>0$ and $P_i(t)=t/D_i$. We claim that $D_i\le q_i$. Otherwise $D_i\ge q_i+1$, and the old configuration satisfies
+\[
+ z\ge D_i p_i\ge(q_i+1)p_i>q_i p_i+e_i\ge z.
+\]
+Indeed, $p_i\le P_i(t)<R_i\le r_i$, so \eqref{eq:limit} gives the strict inequality. This contradiction proves the claim, and therefore $q_iP_i(t)\ge t$.
+\end{proof}
+
+\subsection{Reaching the next agent}
+
+By \eqref{eq:dichotomy}, an agent who still needs low goods at level $t$ must already be at her bound $R_i$. We call a configuration \emph{ready} if $p_i=P_i(z)$ for all $i$ and $e_i>0$ implies $p_i=R_i$.
+
+\begin{lemma}[Preparation]\label{lem:prepare}
+Any configuration can be made ready without changing the level or the partial allocation and without increasing its size.
+\end{lemma}
+\begin{proof}
+Replace $p_i$ by $P_i(z)$ and $e_i$ by
+\[
+ e'_i=\max\{0,\ceil{z-q_iP_i(z)}\}.
+\]
+The new price is at least the old one, so $e'_i\le e_i$. Thus \eqref{eq:limit} is preserved. The choice of $e'_i$ ensures \eqref{eq:full} and, when $e'_i>0$, gives $q_iP_i(z)+e'_i<z+1$. In this case $q_iP_i(z)<z$, so \eqref{eq:dichotomy} forces $P_i(z)=R_i$. Lemma~\ref{lem:prices} gives the remaining conditions.
+\end{proof}
+
+\begin{lemma}[Advance]\label{lem:advance}
+In a ready configuration choose
+\begin{equation}\label{eq:t}
+ t=\min_{i\in N}\{q_iR_i+e_i\},\qquad b\in\operatorname*{arg\,min}_{i\in N}\{q_iR_i+e_i\}.
+\end{equation}
+Replacing $z$ by $t$ and $p$ by $P(t)$ gives a ready configuration with the same counts. Agent $b$ satisfies $P_b(t)=R_b$ and $q_bP_b(t)+e_b=t$.
+\end{lemma}
+\begin{proof}
+Since $R_i\ge p_i$, inequality~\eqref{eq:full} gives $t\ge z$. For each agent, either $P_i(t)=R_i$ and \eqref{eq:t} gives the full lower bound, or her high goods alone reach $t$ by Lemma~\ref{lem:prices}. Agents with positive slot counts already had price $R_i$, so their prices do not change and \eqref{eq:low} still holds. Prices do not decrease, preserving \eqref{eq:limit}. Lemma~\ref{lem:prices} gives the other price conditions.
+
+If $P_b(t)<R_b$, the proof of Lemma~\ref{lem:prices} gives $q_b\ge D_b>0$. Hence $t\le q_bP_b(t)<q_bR_b\le t$, a contradiction.
+\end{proof}
+
+We may have $t=z$, for instance when several agents attain the minimum. Progress will come from changing the counts, not from a strict increase of the level.

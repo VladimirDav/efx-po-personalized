@@ -4,6 +4,10 @@
 
 Every agent assigns at most two strictly positive values to individual goods. The two numbers may differ across agents, and the sets of goods they value highly may overlap arbitrarily. For any finite nonempty set of agents and any finite set of indivisible goods, there is a complete allocation that is both EFX and Pareto optimal.
 
+[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
+Compile `main.tex` in `paper/` with pdfLaTeX twice to resolve cross-references. The bibliography is included in `references.tex`.
+
 ## What Lean checks
 
 The main theorem is [`PB.personal_bivalued_goods`](PBLean.lean#L865-L868). The matrix `u : I → G → ℝ` has a low and high value for each row, with neither value required to occur. The conclusion supplies a total assignment `A : G → I`. In particular, goods cannot be discarded.

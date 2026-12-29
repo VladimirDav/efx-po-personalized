@@ -1,0 +1,92 @@
+\documentclass[10pt,letterpaper]{article}
+\newcommand{\papertitle}{EFX and Pareto Optimality for Personalized Bivalued Goods}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=1in,footskip=24pt]{geometry}
+  \usepackage[OT1]{fontenc}
+  \DeclareFontFamily{OT1}{efxtimes}{}
+  \DeclareFontShape{OT1}{efxtimes}{m}{n}{<->ptmr7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{m}{it}{<->ptmri7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{m}{sl}{<->ptmro7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{m}{sc}{<->ptmrc7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{b}{n}{<->ptmb7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{b}{it}{<->ptmbi7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{bx}{n}{<->ptmb7t}{}
+  \DeclareFontShape{OT1}{efxtimes}{bx}{it}{<->ptmbi7t}{}
+  \renewcommand{\rmdefault}{efxtimes}
+
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Vladimir Davidiuk, Artur Ignatiev}}
+\setlength\columnsep{0.325in}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{3.8em}
+\tolerance=3700
+\setlist{leftmargin=1.35em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\binoppenalty=700 \relpenalty=500
+\widowpenalty=8000 \clubpenalty=8000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\allowdisplaybreaks[2]
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-12pt plus -3pt minus -2pt}{7pt plus 1pt}{\normalfont\fontsize{12}{13.2}\selectfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-9pt plus -3pt minus -2pt}{4pt plus 1pt}{\normalfont\fontsize{10.95}{12.5}\selectfont\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{7pt plus 1pt minus 1pt}{-0.65em}{\normalfont\bfseries}}
+\makeatother
+\newtheoremstyle{paper}{4pt plus 1pt}{4pt plus 1pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{romanbody}{4pt plus 1pt}{4pt plus 1pt}{}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{romanbody}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\renewcommand\proofname{Proof}
+\newcommand{\scpart}[1]{{\fontsize{13.824}{18}\selectfont\MakeUppercase{#1}}}
+\newcommand{\typesettitle}{%
+ EFX \scpart{and} P\scpart{areto} O\scpart{ptimality for}\\[3pt] P\scpart{ersonalized} B\scpart{ivalued} G\scpart{oods}%
+}
+\renewcommand{\normalsize}{\fontsize{10}{11.65}\selectfont
+\abovedisplayskip=6pt plus 2pt minus 2pt
+\belowdisplayskip=6pt plus 2pt minus 2pt
+\abovedisplayshortskip=2pt plus 1pt
+\belowdisplayshortskip=4pt plus 1pt}
+\newcommand{\beginmain}{
+\normalsize
+\thispagestyle{empty}
+\setcounter{secnumdepth}{2}
+\vspace*{0pt}\vspace{-5pt}
+\hrule height 2pt
+\vspace{10pt}
+{\centering\fontsize{17.28}{19}\selectfont\typesettitle\par}
+\vspace{13pt}
+\hrule height 1.8pt
+\vspace{30pt}
+{\centering
+\begin{tabular}[t]{@{}c@{}}\textbf{Vladimir Davidiuk}\\
+St. Petersburg State University\end{tabular}\qquad
+\begin{tabular}[t]{@{}c@{}}\textbf{Artur Ignatiev}\\
+ITMO University\end{tabular}\par}
+\vspace{34pt}
+}
+\newenvironment{synopsis}{%
+\centerline{\bfseries\fontsize{12}{13}\selectfont A{\fontsize{9.6}{10}\selectfont BSTRACT}}
+\begin{list}{}{\setlength{\leftmargin}{36pt}\setlength{\rightmargin}{36pt}\setlength{\topsep}{0pt}\setlength{\parsep}{2pt}}
+\item\relax\normalsize}{\end{list}}
+
+\newcommand{\anc}{\operatorname{Anc}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\beginmain
+\input{introduction}
+\input{certificate}
+\input{prices}
+\input{transfers}
+\input{algorithm}
+\input{references}
+\end{document}
