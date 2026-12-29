@@ -1,5 +1,7 @@
 \section{When a low good does not fit}\label{sec:transfer}
 
+\subsection{The choice at a tight bundle}
+
 Apply Lemma~\ref{lem:advance} at size $S<m$. Write $p,z$ for the prices and level \emph{after} the advance. The chosen agent $b$ satisfies
 \[
  p_b=R_b,\qquad q_bp_b+e_b=z.
@@ -13,6 +15,11 @@ Otherwise we say that $b$ is \emph{blocked}. Set $R=R_b$, $d=q_b$, and $\sigma=e
 \end{equation}
 This time we give $b$ one more high good and cancel all her slots. Her new total is $(d+1)R>z$, and removing one good leaves $dR\le z$. We show how to supply this high good without violating anyone else's conditions.
 
+\paragraph{Running example: a blocked agent.}
+Keep $x,y,w$ with agents~1, 2, and~3 and take $p=(2,2,2)$. With one slot each, all agents have total $3$. At level $3$ the three agents tie in \eqref{eq:t}. Agent~1 can take another slot because $p_1=r_1$. Agent~3 cannot: a second slot would give $e_3=2=p_3<r_3$. The high good she can receive is $y$, held by agent~2. But simply removing $y$ leaves agent~2 with one slot and no high good. We can make up for the loss by giving her $x$ from agent~1. Unlike agent~2, agent~1 can take as many low goods as she needs to reach the level.
+
+\subsection{Finding a good and compensating its owner}
+
 \begin{lemma}[Transfer]\label{lem:transfer}
 If $b$ is blocked, one can obtain a configuration of size $S$ or $S+1$ at the same prices and level in which $q_b$ increases by one. Either a reserve good becomes assigned and all other high counts stay fixed, or exactly one other agent $c$ has her high count reduced by one and $r_c<r_b$.
 \end{lemma}
@@ -21,7 +28,7 @@ Choose $c\in\anc(b)$ with $\alpha_c=R$, and a simple directed path
 \[
  c=i_0\longrightarrow i_1\longrightarrow\cdots\longrightarrow i_\ell=b.
 \]
-All prices along the path equal $R$, since $R=\alpha_c\ge p_c\ge p_b=R$. For each arc, pass its witness good to the next agent. We use the original witnesses simultaneously; they are distinct because their owners are distinct. Each recipient is a maximizer for the good she receives, and every internal agent exchanges one high good for another. If $c=b$, the path is empty and no goods move along it.
+All prices along the path equal $R$, since $R=\alpha_c\ge p_c\ge p_b=R$. For each arc, pass its witness good to the next agent. We use the original witnesses simultaneously; they are distinct because their owners are distinct. To see why the new assignment satisfies the first price rule, let $g$ witness the arc $i_j\to i_{j+1}$. Its old owner attained $\pi(g)=R$, and the recipient values $g$ highly and has price $R$ as well. Since no price changes, this argument applies to every moved good independently. Each internal agent exchanges one high good for another, so neither her counts nor any of her row inequalities change. If $c=b$, the path is empty and no goods move along it.
 
 \emph{Case 1: $R=1$.}
 Since $r_c>1$, the equality $\alpha_c=1$ means that some reserve good is high for $c$. Give it to $c$. Its price is $1$, so $c$ is a maximizer. If the path is nonempty, this replaces the good that $c$ passed on; if it is empty, the reserve good goes directly to $b$. Only $q_b$ increases. Since $\sigma=0$, the size increases by one.
@@ -41,8 +48,5 @@ It remains to show that the slots added at $c$ and cancelled at $b$ change the s
  e'_c-e_c=\ceil{x+R}-e_c\in\{\ceil{R}-1,\ceil{R}\}=\{\sigma,\sigma+1\}.
 \]
 \end{itemize}
-In either case $S'\in\{S,S+1\}$, so $S'\le m$. The new configuration need not be ready, since changing owners can change the graph.
+In either case $S'\in\{S,S+1\}$, so $S'\le m$. This calculation also covers integral $R$: in that case $\sigma=R-1$, not $R$, because \eqref{eq:limit} is strict. The new configuration need not be ready, since changing owners can change the graph.
 \end{proof}
-
-\paragraph{Example.}
-Take two agents with ratios $2$ and $3$, two goods high for both agents, and three goods low for both. Give each agent one high good and one slot. At $p_1=p_2=2$ and $z=3$ this configuration is ready and has size four. Both agents attain the minimum in \eqref{eq:t}. If we choose agent~2, a second slot would violate \eqref{eq:limit}. The arc $1\to2$ lets us transfer agent~1's high good to agent~2. Agent~1 now gets $\ceil{3-0\cdot2}=3$ slots, and agent~2 gives up her one slot. The size is five. Filling the slots gives all three low goods to agent~1 and both high goods to agent~2.

@@ -12,6 +12,22 @@ Suppose $v_i(g)>0$ for every agent $i$ and good $g$, and $|\{v_i(g):g\in G\}|\le
 
 Scaling an agent's values by a positive constant changes neither property. We may thus assume that each $v_i(g)$ equals $1$ or $r_i>1$. For a constant row, take all goods to be low and set $r_i=2$. The empty instance needs no normalization. Let $H(g)=\{i:v_i(g)=r_i\}$. We say that $g$ is \emph{high} for $i$ if $i\in H(g)$, and \emph{low} otherwise.
 
+\paragraph{Running example.}
+Consider eight goods $x,y,w,\ell_1,\ldots,\ell_5$ and three agents. The last column gives the value of \emph{each} of the five goods $\ell_k$.
+\begin{equation}\label{eq:example}
+\begin{array}{c|ccc|c}
+ & x&y&w&\ell_k\\ \hline
+ 1&2&1&1&1\\
+ 2&3&3&1&1\\
+ 3&1&4&4&1
+\end{array}
+\end{equation}
+Only agent~3 values $w$ highly. Agents~1 and~2 compete for $x$, and agents~2 and~3 compete for $y$. In particular, agent~1 and agent~3 have no high good in common. We will see why, nevertheless, a constraint imposed by agent~1 determines when agent~3 must receive another high good.
+
+\subsection{Which comparisons must survive a change of values?}
+
+An allocation maximizing the sum of utilities is PO, but it can be very unfair. In \eqref{eq:example}, any such allocation gives $x$ to agent~2 and both $y$ and $w$ to agent~3. Even the allocation giving all five remaining goods to agent~1 maximizes this sum. It fails EFX: agent~2 values her own bundle at $3$ and the bundle of agent~1 at $4$ after any deletion. We will maximize a different sum, chosen so that we can also balance the bundles.
+
 For $1\le p_i\le r_i$ define additive auxiliary valuations $w_i$ and a common price for each good by
 \[
  w_i(g)=
@@ -28,16 +44,36 @@ For a given allocation, let $q_i$ and $e_i$ count the high and low goods in $X_i
  p_i<r_i\quad\Longrightarrow\quad e_i<p_i.
 \end{equation}
 
+Why is the inequality strict? Suppose $r_i=3$, $p_i=2$, and agent $i$ holds two low goods. She would strictly prefer one high good under $v_i$ but would be indifferent under $w_i$. A strict Pareto improvement might therefore leave the sum of auxiliary utilities unchanged. Condition~\eqref{eq:limit} rules out precisely this loss of strictness when an agent gains a high good.
+
+We do not need $v_i$ and $w_i$ to rank all bundles in the same order. For both EFX and PO we compare a candidate bundle only with the bundle that $i$ actually receives. This is the reason we can use a bound involving $e_i$.
+
 \begin{lemma}\label{lem:compare}
 Suppose \eqref{eq:limit} holds. For any bundle $B$, if $v_i(B)\ge v_i(X_i)$, then $w_i(B)\ge w_i(X_i)$. A strict inequality in the premise implies a strict inequality in the conclusion.
 \end{lemma}
 \begin{proof}
-If $B$ contains $u\le q_i$ high goods for $i$, then
+Write $u$ and $s$ for the numbers of high and low goods in $B$ according to $i$. The gains from replacing $X_i$ by $B$ under the two valuations are
+\[
+ v_i(B)-v_i(X_i)=(u-q_i)r_i+s-e_i,\qquad
+ w_i(B)-w_i(X_i)=(u-q_i)p_i+s-e_i.
+\]
+If $u\le q_i$, lowering the high value can only make the exchange more attractive. Indeed,
 \[
  w_i(B)-w_i(X_i)=v_i(B)-v_i(X_i)+(q_i-u)(r_i-p_i).
 \]
-If $u>q_i$ and $p_i<r_i$, then $w_i(B)-w_i(X_i)\ge p_i-e_i>0$. Here we use indivisibility: $B$ has at least one more high good than $X_i$. Finally, if $p_i=r_i$, the two valuations coincide.
+The last term is nonnegative, so both implications follow.
+
+Now let $u>q_i$. If $p_i=r_i$, the two gains are equal. Otherwise, indivisibility gives $u-q_i\ge1$. Even if $B$ contains no low goods, the gain under $w_i$ is at least $p_i-e_i$, which is strictly positive by \eqref{eq:limit}.
 \end{proof}
+
+\subsection{One level for all EFX comparisons}
+
+If each owner attains the price of each of her goods, then $w_i(X_i)=\pi(X_i)$, whereas $w_i(X_j)\le\pi(X_j)$ for every other bundle. Thus it suffices to find a number $z$ that separates the prices of all bundles after a deletion from the prices of all intact bundles. More precisely, we want
+\[
+ \pi(X_j\setminus\{g\})\le z\le\pi(X_i)
+ \qquad (i,j\in N,\ g\in X_j).
+\]
+To express these bounds in terms of counts, observe that $\pi(X_i)=q_ip_i+e_i$. The most expensive remainder is obtained by deleting a cheapest good. Its price is $(q_i-1)p_i$ if the nonempty bundle contains only high goods and $q_ip_i+e_i-1$ if it contains a low good.
 
 \begin{definition}\label{def:cert}
 A \emph{certificate} for $X$ consists of $p_i\in[1,r_i]$ and a level $z\ge0$. Every good must go to an agent attaining its price, and each agent must satisfy \eqref{eq:limit} and
@@ -48,19 +84,25 @@ A \emph{certificate} for $X$ consists of $p_i\in[1,r_i]$ and a level $z\ge0$. Ev
 \end{align}
 \end{definition}
 
-The last two inequalities bound the price of a bundle after its cheapest good is removed. If there are only high goods, we use \eqref{eq:high}; otherwise we use \eqref{eq:low}. We impose \eqref{eq:high} also for mixed bundles, where it already follows from \eqref{eq:low}.
+For a mixed bundle, \eqref{eq:high} follows from \eqref{eq:low} since $e_i\ge1$. We keep \eqref{eq:high} explicit because it bounds $p_i$ independently of $e_i$. For an empty bundle there is no deletion to test, and \eqref{eq:full} forces $z=0$.
 
 \begin{proposition}\label{prop:cert}
 Every allocation admitting a certificate is EFX and PO.
 \end{proposition}
 \begin{proof}
-For $g\in X_j$, we have
+\emph{Fairness.} Fix distinct $i,j$ and $g\in X_j$. Since every good in $X_j$ is priced at its owner's auxiliary value, \eqref{eq:high} and \eqref{eq:low} bound the price of the remainder even when $i$ and $j$ disagree about which good is cheapest. We have
 \[
  w_i(X_j\setminus\{g\})\le\pi(X_j\setminus\{g\})\le z\le w_i(X_i).
 \]
 By the strict part of Lemma~\ref{lem:compare}, $i$ cannot strictly prefer $X_j\setminus\{g\}$ to $X_i$ under $v_i$. This proves EFX.
 
-By both parts of the lemma, a Pareto improvement for $v$ would strictly increase the sum of auxiliary utilities. But $\sum_i w_i(X_i)=\pi(G)$, and no allocation can give a larger sum.
+\emph{Efficiency.} Suppose an allocation $Y$ Pareto dominates $X$ under $v$. Apply Lemma~\ref{lem:compare} to $B=Y_i$ for each agent separately. No one loses auxiliary utility, and at least one agent gains strictly. Summing yields
+\[
+ \pi(G)=\sum_{i\in N}w_i(X_i)
+ <\sum_{i\in N}w_i(Y_i)
+ \le\sum_{i\in N}\pi(Y_i)=\pi(G),
+\]
+a contradiction. The first equality uses the ownership condition for $X$; the last uses only that $Y$ partitions $G$.
 \end{proof}
 
 \paragraph{Why indivisibility matters.}

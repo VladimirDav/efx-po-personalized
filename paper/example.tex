@@ -1,0 +1,66 @@
+\section{A complete run on eight goods}\label{sec:run}
+
+We return to \eqref{eq:example}. The high sets are $H(x)=\{1,2\}$, $H(y)=\{2,3\}$, and $H(w)=\{3\}$. No agent values any $\ell_k$ highly. We give one choice of tie-breaking that illustrates both kinds of transfer and the need to repeat preparation.
+
+\paragraph{Getting the first high goods.}
+Initially all eight goods are in the reserve. Each agent sees a high good there, so all prices are $1$. All three agents attain the minimum $t=0$ in \eqref{eq:t}. Choose agent~1. She cannot take even one slot: $e_1+1=1=p_1<r_1$. We can choose $c=b=1$ and give her $x$ from the reserve.
+
+At the next preparation $p=(2,1,1)$. The level is still zero, and agents~2 and~3 still have empty bundles. Choose agent~2 and give her $y$ in the same way. The arc $1\to2$ now bounds $p_2$ by $2$, whereas $w$ in the reserve keeps $p_3=1$. Agent~3 is the only minimizer at level zero. Give her $w$. In these three steps the paths have length zero: the chosen agent herself has access to a high reserve good.
+
+\paragraph{Three additions at the same level.}
+The graph is now $1\to2\to3$, apart from loops. Preparation gives $p=R=(2,2,2)$. The three candidate levels $q_iR_i+e_i$ are all $2$. Choose agent~1 and add a slot. The candidates become $(3,2,2)$, so we can next choose agent~2 and then agent~3, each time at level $2$. Each new slot is permitted: $p_1=r_1$ and $1<p_2=p_3$. The configuration has size $6$, with three assigned goods and three slots.
+
+\paragraph{A transfer at level three.}
+The next candidates are $(3,3,3)$. Choose agent~3. She cannot take a second slot, and only agent~1 has $\alpha_i=R_3=2$. We therefore pass $x$ from agent~1 to agent~2 and $y$ from agent~2 to agent~3. Agent~3 keeps $w$ and relinquishes her slot. Agent~1 now has no high goods; by \eqref{eq:donate} she gets three slots. Agent~2 keeps her slot and replaces $y$ by $x$. We obtain
+\[
+ q=(0,1,2),\qquad e=(3,1,0),\qquad p=(2,2,2),\qquad z=3.
+\]
+The three auxiliary totals are $(3,3,4)$. In particular, agent~3 exceeds the level, but removing either of her goods leaves only $2$.
+
+\paragraph{Why the size falls.}
+The arrows have reversed: we have $3\xrightarrow{y}2\xrightarrow{x}1$. With the new ownership, $R=(2,3,4)$ and $D=(1,1,1)$, since agent~3 has two high goods and reaches both other agents. At level $3$ the new prices are
+\[
+ P(3)=(\min\{2,3\},\min\{3,3\},\min\{4,3\})=(2,3,3).
+\]
+Agent~2's good $x$ now reaches the level on its own. Preparation cancels her slot, so the size falls from $7$ to $6$. The transfer has nevertheless made progress: the rank potential rose from $1+2+3=6$ to $2+2\cdot3=8$, and preparation did not change it.
+
+The table summarizes the run, including the final two steps described below. An entry in the owner column gives the owners of $(x,y,w)$ in that order; a dash denotes a reserve good. The slot counts in the last row are shown just before we fill them.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Operation & Owners & $q$ & $e$ & $z$ & $S$\\
+\midrule
+Start & $(-,-,-)$ & $(0,0,0)$ & $(0,0,0)$ & 0 & 0\\
+Assign $x$ & $(1,-,-)$ & $(1,0,0)$ & $(0,0,0)$ & 0 & 1\\
+Assign $y$ & $(1,2,-)$ & $(1,1,0)$ & $(0,0,0)$ & 0 & 2\\
+Assign $w$ & $(1,2,3)$ & $(1,1,1)$ & $(0,0,0)$ & 0 & 3\\
+Add a slot at 1 & $(1,2,3)$ & $(1,1,1)$ & $(1,0,0)$ & 2 & 4\\
+Add a slot at 2 & $(1,2,3)$ & $(1,1,1)$ & $(1,1,0)$ & 2 & 5\\
+Add a slot at 3 & $(1,2,3)$ & $(1,1,1)$ & $(1,1,1)$ & 2 & 6\\
+Transfer along $1\to2\to3$ & $(2,3,3)$ & $(0,1,2)$ & $(3,1,0)$ & 3 & 7\\
+Prepare & $(2,3,3)$ & $(0,1,2)$ & $(3,0,0)$ & 3 & 6\\
+Add a slot at 2 & $(2,3,3)$ & $(0,1,2)$ & $(3,1,0)$ & 3 & 7\\
+Add a slot at 1 & $(2,3,3)$ & $(0,1,2)$ & $(4,1,0)$ & 3 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Completion.}
+The candidate levels are now $(3,3,8)$. Choose agent~2 and then agent~1. Both can take a slot because their prices equal their own ratios. We stop with $e=(4,1,0)$ and $S=8$. One possible allocation is
+\[
+ X_1=\{\ell_1,\ell_2,\ell_3,\ell_4\},\qquad
+ X_2=\{x,\ell_5\},\qquad X_3=\{y,w\}.
+\]
+The following table checks the certificate at $z=3$. The last column is the largest price remaining after any one deletion.
+\begin{center}
+\begin{tabular}{c@{\qquad}cc@{\qquad}cc@{\qquad}cc}
+\toprule
+Agent & $r_i$ & $p_i$ & $q_i$ & $e_i$ & $\pi(X_i)$ & $\max_{g\in X_i}\pi(X_i\setminus\{g\})$\\
+\midrule
+1 & 2 & 2 & 0 & 4 & 4 & 3\\
+2 & 3 & 3 & 1 & 1 & 4 & 3\\
+3 & 4 & 3 & 2 & 0 & 6 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only agent~3 has a reduced high value, and she holds no low goods. All owners attain the prices of their goods; in particular, agents~2 and~3 tie for $y$. Thus Proposition~\ref{prop:cert} applies. Under the original valuations the agents obtain $4$, $4$, and $8$, respectively.

@@ -1,6 +1,10 @@
 \section{The algorithm and its running time}\label{sec:algorithm}
 
-Each phase keeps the owners of the assigned goods fixed until the last step. We prepare the configuration once, then add slots until the allocation can be completed or a transfer changes the partial allocation.
+We call the steps between successive changes of the partial allocation a \emph{phase}. We prepare the configuration once, then add slots until the allocation can be completed or a transfer changes the partial allocation.
+
+In the pseudocode, $q_i$ always counts the goods assigned to $i$, and $S=\sum_i(q_i+e_i)$ is recomputed from the current counts. The auxiliary quantities $R,D$ must be recomputed only when the partial allocation changes. All ties may be broken arbitrarily.
+
+There are two different stopping tests. If the size reaches $m$, it is time to fill all slots, regardless of which agent was chosen last. If the size is still below $m$ after a transfer, only the current phase ends: the next phase starts from the new owners and the same level. In particular, we never decrease the level in order to restore the previous number of slots.
 
 \begin{center}
 \begin{minipage}{0.96\linewidth}
@@ -13,12 +17,17 @@ Each phase keeps the owners of the assigned goods fixed until the last step. We 
 \item Set $A=\varnothing$, $z=0$, and $q_i=e_i=0$, $p_i=1$ for every $i$.
 \item While $S<m$:
  \begin{enumerate}[label=(\alph*),leftmargin=1.7em]
- \item Build the graph, compute $R_i,D_i$, and prepare the configuration as in Lemma~\ref{lem:prepare}.
+ \item Build the graph and compute $R_i,D_i$ for all agents. Set $p_i=P_i(z)$ and then $e_i=\max\{0,\ceil{z-q_ip_i}\}$ for all $i$.
  \item While $S<m$:
  \begin{enumerate}[label=\roman*.,leftmargin=1.6em]
  \item Choose $t,b$ by \eqref{eq:t}. Set $z=t$ and $p_i=P_i(t)$ for all $i$.
  \item If $p_b=r_b$ or $e_b+1<p_b$, increase $e_b$ by one.
- \item Otherwise, perform the transfer of Lemma~\ref{lem:transfer} and leave the inner loop.
+ \item Otherwise, choose $c\in\anc(b)$ with $\alpha_c=p_b$. Pass the witness goods along a simple path from $c$ to $b$ and set $e_b=0$.
+\begin{itemize}
+\item If $p_b=1$, assign a reserve good high for $c$ to $c$.
+\item If $p_b>1$, set $e_c=\ceil{z-q_c p_b}$, using the \emph{new} count $q_c$.
+\end{itemize}
+Leave the inner loop after either transfer.
  \end{enumerate}
  \end{enumerate}
 \item Match the reserve goods arbitrarily to the slots and return the resulting allocation.
@@ -29,14 +38,19 @@ Each phase keeps the owners of the assigned goods fixed until the last step. We 
 \end{center}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The initial configuration is feasible. Lemmas~\ref{lem:prepare} and~\ref{lem:advance} justify the start of each phase and each choice of $b$. Section~\ref{sec:transfer} shows that adding a slot preserves readiness whenever the test in step~2(b)ii succeeds. Otherwise Lemma~\ref{lem:transfer} gives a feasible configuration for the next phase. Thus, if the algorithm terminates, Lemma~\ref{lem:completion} and Proposition~\ref{prop:cert} give EFX and PO.
+\emph{Correctness.}
+At the start of the outer loop we have a configuration of size at most $m$. Initially every good has price $1$, no good has an owner, and all counts and the level are zero. Step~2(a) makes the configuration ready by Lemma~\ref{lem:prepare}. We claim that every iteration of the inner loop starts from a ready configuration.
+
+Indeed, Lemma~\ref{lem:advance} shows that step~2(b)i preserves readiness and brings the selected agent exactly to the new level. If step~2(b)ii adds a slot, her total increases to $z+1$ and the new slot satisfies \eqref{eq:limit}. Her price is $R_b$, so the next iteration again starts from a ready configuration. Otherwise, Lemma~\ref{lem:transfer} applies. It gives a configuration of size at most $S+1\le m$, and we exit the inner loop before using any bounds from the old graph.
+
+The only way to leave the outer loop is to reach $S=m$, either by adding a slot or by a transfer. In particular we do not run preparation again at size $m$: doing so might discard slots. Lemma~\ref{lem:completion} gives a complete allocation with a certificate, and Proposition~\ref{prop:cert} proves both desired properties.
 
 \emph{Termination.}
 Assign the distinct ratios $r_i$ ranks $1,\ldots,k$ in increasing order, giving equal ratios the same rank. Write $\lambda_i$ for the rank of $r_i$. Consider
 \[
  \Phi=\sum_i\lambda_i q_i.
 \]
-Preparation can discard slots, so the size alone would not prove termination. However, neither preparation nor adding slots changes $\Phi$. A transfer from the reserve raises $\Phi$ by $\lambda_b$. A transfer from another agent raises it by $\lambda_b-\lambda_c\ge1$. Since $\Phi\le nm$, there are at most $nm$ transfers. Within a phase, every iteration except a transfer increases the size by one. Thus there are at most $nm+1$ phases, each containing at most $m$ slot additions and one transfer.
+Preparation can discard slots, so the size alone would not prove termination. However, neither preparation nor adding slots changes $\Phi$. A transfer from the reserve raises $\Phi$ by $\lambda_b$. A transfer from another agent raises it by $\lambda_b-\lambda_c\ge1$. Since $\Phi\le nm$, there are at most $nm$ transfers. Within a phase, every iteration except a transfer increases the size by one. Thus there are at most $nm+1$ phases, each containing at most $m$ slot additions and at most one transfer.
 
 \emph{Running time.}
 Assume $m>0$; for $m=0$ we return empty bundles. In each phase a scan of the $nm$ entries suffices to build the graph, remember a witness for each arc, and determine the bounds $\alpha_i$. Searching from every vertex takes $O(n^3)$ time and gives the ancestor sets, hence $R_i$ and $D_i$. Preparing the configuration and each subsequent advance take $O(n)$ operations. If a transfer is necessary, one more graph search recovers a simple path in $O(n^2)$ time. Processing the path and filling the final slots require at most $O(n+m)$ further work per phase. Thus the total number of arithmetic operations, comparisons, and integer roundings is $O((nm+1)(n^3+nm))$.
@@ -44,7 +58,25 @@ Assume $m>0$; for $m=0$ we return empty bundles. In each phase a scan of the $nm
 For rational inputs, let $L$ be the maximum bit length of an input numerator or denominator. Each $R_i$ is $1$ or an original ratio $r_j$. Every new level in \eqref{eq:t} is an integer multiple of one such number plus an integer, both coefficients at most $m$. The price formula divides a level by an integer at most $m$ or uses $R_i$ itself. Neither formula compounds denominators over successive iterations. The expressions for slot counts involve only a constant number of operations on these quantities. Hence the numbers used in a single step have $O(L+\log(n+m))$ bits, giving polynomial running time in the binary input size.
 \end{proof}
 
-\clearpage
+\subsection{Computing the bounds without all ancestor sets}\label{sec:faster}
+
+The implementation above computes every ancestor set. In fact, for the price computation we need only two numbers per agent, $R_i$ and $D_i$. We give a faster implementation since the same search also finds the path needed in a transfer.
+
+\begin{proposition}\label{prop:fast}
+For $m\ge1$, Algorithm~1 can be implemented with $O(n^2m^2)$ arithmetic operations, comparisons, and integer roundings.
+\end{proposition}
+\begin{proof}
+Store the graph as adjacency lists, allowing parallel arcs with different witnesses. Each assigned good contributes at most $n$ arcs, so the lists take $O(nm)$ time to build. We also record one reserve witness for each agent who values a reserve good highly.
+
+Process vertices in nondecreasing order of $\alpha_j$. Whenever an unvisited vertex $c$ is reached in this order, start a directed search from $c$, entering only unvisited vertices. At every vertex $i$ first visited in this search, set $R_i=\alpha_c$ and record $c$ and the search parent of $i$.
+
+After a search ends, every out-neighbor of a visited vertex has been visited. Consequently the visited set is closed under reachability. If some ancestor of $i$ had a strictly smaller bound than $\alpha_c$, it would already have been processed, and $i$ would already have been visited. Conversely, $c$ is an ancestor of $i$ by the search path. This proves that the stored value is exactly $R_i$. If several ancestors have the same minimum bound, the first one whose search reaches $i$ suffices. The parent pointers give a simple path from $c$ to $i$, and we store the witness on each parent arc. A second traversal, with fresh marks and vertices ordered by nonincreasing $d_j$, computes $D_i$ by the same argument.
+
+Sort the original ratios once in $O(n\log n)$ time. In each phase list the agents with $\alpha_i=1$ first and then the others in the fixed ratio order. Since $0\le d_i\le m$, the second order can be obtained by grouping the agents into $m+1$ buckets. Each traversal scans every arc at most once. Thus all graph operations within a phase take $O(nm)$ time, as do the at most $m+1$ iterations of the inner loop. With at most $nm+1$ phases the claimed bound follows.
+\end{proof}
+
+\input{example}
+
 \section{Formal verification}\label{sec:lean}
 
 The Lean~4 theorem \href{https://github.com/VladimirDav/efx-po-personalized/blob/929e1a7d999977645e2e6f4e2c48ecc549802ad4/PBLean.lean#L865-L868}{\texttt{PB.personal\_bivalued\_goods}} proves the existence assertion of Theorem~\ref{thm:main}. Its input is a real matrix on two finite types, with a nonempty agent type. For each row the hypothesis supplies two numbers $0<a<b$ such that every entry is either $a$ or $b$. It does not require both to occur. The conclusion gives a function from goods to agents satisfying \href{https://github.com/VladimirDav/efx-po-personalized/blob/929e1a7d999977645e2e6f4e2c48ecc549802ad4/PBLean.lean#L785-L793}{EFX and PO} for the original matrix.
@@ -52,3 +84,14 @@ The Lean~4 theorem \href{https://github.com/VladimirDav/efx-po-personalized/blob
 The formal proof uses the same price and transfer lemmas but a different termination argument. Among partial allocations admitting a configuration of size at most $m$, choose one maximizing $\sum_i r_iq_i$. There are finitely many partial allocations and the empty one is feasible. Prepare a configuration for this maximizer. As long as its size is less than $m$, a blocked agent would yield a transfer, increasing the score by $r_b$ or $r_b-r_c>0$. This contradicts maximality. We can therefore add slots until the size reaches $m$. The polynomial bound for Algorithm~1 is proved in Section~\ref{sec:algorithm} and is not part of the formal statement.
 
 The \href{https://github.com/VladimirDav/efx-po-personalized/tree/929e1a7d999977645e2e6f4e2c48ecc549802ad4}{source and verification instructions} specify Lean and mathlib version 4.19.0. The main theorem depends only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\clearpage
+\section{Conclusion and further questions}\label{sec:outlook}
+
+For personalized bivalued goods, we can construct an EFX and PO allocation without testing Pareto optimality of an arbitrary allocation. The distinction is that we choose the allocation together with a witness for its efficiency. The witness need only preserve improvements from the chosen bundle of each agent. This permits different agents to lower their high values by different amounts, even when they compete for the same goods.
+
+\paragraph{Can the algorithm handle multiplicities in binary?}
+Suppose there are $k$ distinct columns of the valuation matrix, each supplied with a multiplicity $m_j$ in binary. An allocation can be reported by giving just the number of copies of each column assigned to each agent. Can one find such an allocation in time polynomial in $n$, $k$, the bit lengths of the values, and $\log(m+1)$, where $m=\sum_jm_j$? Even if all columns are identical and low for everyone, Algorithm~1 fills $m$ slots one at a time. In that case balanced counts suffice. A general method would also have to handle changes of ownership along paths.
+
+\paragraph{How many transfers are necessary?}
+The bound $nm$ counts a transfer of a high good between consecutive ranks as one unit of progress, regardless of the path length. It would be interesting to know whether there is a polynomial-time rule for choosing among tied agents and paths that guarantees $O(m)$ transfers. Such a bound would also limit how often we need to rebuild the graph.
